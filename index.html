@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية النخبة | الإنتاج الإعلامي والتسويق</title>
+    
+    <!-- خطوط جوجل (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة الأيقونات (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- مكتبة الحركات عند التمرير (AOS) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#841619', // الأحمر الداكن (العنابي) من اللوجو
+                        secondary: '#b71c1c', // أحمر أفتح قليلاً للتدرجات
+                        dark: '#0a0a0a', // أسود داكن
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ستايل الخلفية المتحركة (Blobs) */
+        body {
+            background-color: #fafafa; /* خلفية بيضاء مريحة للعين */
+            color: #1e293b; /* لون نصوص داكن */
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .blob-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15; /* تقليل الشفافية للخلفية الفاتحة */
+            animation: float 15s infinite ease-in-out alternate;
+        }
+
+        .blob-1 {
+            background: linear-gradient(to right, #841619, #b71c1c); /* تدرجات العنابي */
+            width: 400px;
+            height: 400px;
+            top: -10%;
+            right: -10%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            background: linear-gradient(to right, #64748b, #841619); /* رمادي مع عنابي */
+            width: 300px;
+            height: 300px;
+            bottom: -10%;
+            left: -10%;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            background: linear-gradient(to right, #94a3b8, #cbd5e1); /* رمادي فاتح للعمق */
+            width: 350px;
+            height: 350px;
+            top: 40%;
+            left: 30%;
+            opacity: 0.3;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, 50px) scale(1.1); }
+            100% { transform: translate(40px, -30px) scale(0.9); }
+        }
+
+        /* ستايل الكروت الزجاجية */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(132, 22, 25, 0.2); /* إطار عنابي خفيف عند المرور */
+            box-shadow: 0 10px 40px rgba(132, 22, 25, 0.1);
+        }
+
+        /* شريط التمرير (Scrollbar) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #841619; /* العنابي */
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white text-gray-800">
+
+    <!-- الخلفية المتحركة -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- شريط التنقل (Navbar) -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-card border-b-0 py-4" id="navbar">
+        <div class="container mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <a href="#" class="text-xl md:text-2xl font-bold flex items-center gap-3">
+                <!-- استخدام اللوجو المرفق -->
+                <img src="linked_in_prof.jpg" alt="أكاديمية النخبة" class="h-12 w-12 object-cover rounded-full border-2 border-primary shadow-[0_0_15px_rgba(132,22,25,0.2)] bg-white">
+                <span class="bg-clip-text text-transparent bg-gradient-to-l from-gray-900 to-gray-600">
+                    الميديا والتسويق
+                </span>
+            </a>
+            <div class="hidden md:flex space-x-8 space-x-reverse font-semibold text-gray-600">
+                <a href="#materials" class="hover:text-primary transition-colors">المكتبة الرقمية</a>
+                <a href="#events" class="hover:text-primary transition-colors">أجندة الفعاليات</a>
+            </div>
+            <a href="mailto:admin@company.com" class="hidden md:inline-flex items-center justify-center px-6 py-2 text-sm font-semibold text-white transition-all duration-200 bg-gradient-to-r from-primary to-secondary border border-transparent rounded-full hover:scale-105 hover:shadow-[0_0_20px_rgba(132,22,25,0.3)] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                تواصل مع الدعم
+            </a>
+        </div>
+    </nav>
+
+    <!-- قسم الترحيب (Hero Section) -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center min-h-screen">
+        <div class="container mx-auto px-6 lg:px-12 relative z-10 text-center">
+            <div data-aos="fade-down" data-aos-duration="1000">
+                <span class="inline-block py-1 px-3 rounded-full bg-primary/10 border border-primary/20 text-sm font-semibold text-primary mb-6 backdrop-blur-md">
+                    <i class="fa-solid fa-crown mr-2"></i> أكاديمية النخبة الدولية للتدريب والتنمية
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+                أهلاً بك في <br/>
+                <span class="bg-clip-text text-transparent bg-gradient-to-l from-primary via-red-600 to-gray-800 leading-tight pb-2">
+                    بيتك الإبداعي الأول
+                </span>
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-12 leading-relaxed" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                مكانك الموحد للوصول إلى كافة الموارد، الملفات، التصميمات، وأجندة الفعاليات الخاصة بالأكاديمية. كل ما تحتاجه لصناعة محتوى مبهر وإدارة حملات تسويقية ناجحة موجود هنا.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="300">
+                <a href="#materials" class="px-8 py-4 text-lg font-bold text-white transition-all duration-300 bg-gradient-to-r from-primary to-secondary rounded-full hover:scale-105 hover:shadow-[0_0_30px_rgba(132,22,25,0.4)] flex items-center justify-center gap-3">
+                    تصفح الماتريال <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#events" class="px-8 py-4 text-lg font-bold text-gray-700 transition-all duration-300 bg-white border border-gray-200 rounded-full hover:bg-gray-50 hover:scale-105 shadow-sm flex items-center justify-center gap-3">
+                    الأحداث والمناسبات <i class="fa-regular fa-calendar"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الماتريال (Materials Section) -->
+    <section id="materials" class="py-20 relative z-10">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 text-gray-900">المكتبة <span class="text-primary">الرقمية</span></h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">روابط سريعة ومباشرة لكافة ملفات العمل على Google Drive مقسمة حسب التخصص لسهولة الوصول.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- كارت التصميمات -->
+                <div class="glass-card rounded-3xl p-8 relative group overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10 transition-all group-hover:bg-primary/20"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600 to-primary flex items-center justify-center text-white text-2xl mb-6 shadow-lg border border-red-100">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900 group-hover:text-primary transition-colors">تصميمات الجرافيك</h3>
+                    <p class="text-gray-600 mb-8 line-clamp-3">
+                        يحتوي على كافة التصميمات المفتوحة، الشعارات، الهوية البصرية، وقوالب السوشيال ميديا الجاهزة للاستخدام.
+                    </p>
+                    <a href="https://drive.google.com/drive/folders/DUMMY_LINK_1" target="_blank" class="inline-flex items-center gap-2 text-primary font-bold hover:text-red-700 transition-colors">
+                        الذهاب للدرايف <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- كارت الفيديوهات -->
+                <div class="glass-card rounded-3xl p-8 relative group overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gray-400/10 rounded-full blur-3xl -mr-10 -mt-10 transition-all group-hover:bg-gray-400/20"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center text-white text-2xl mb-6 shadow-lg border border-gray-200">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900 group-hover:text-gray-700 transition-colors">الإنتاج المرئي</h3>
+                    <p class="text-gray-600 mb-8 line-clamp-3">
+                        مكتبة الفيديوهات، الموشن جرافيك، المؤثرات الصوتية، وملفات البريمير والأفتر إيفكتس الخاصة بالمشاريع.
+                    </p>
+                    <a href="https://drive.google.com/drive/folders/DUMMY_LINK_2" target="_blank" class="inline-flex items-center gap-2 text-gray-700 font-bold hover:text-gray-900 transition-colors">
+                        الذهاب للدرايف <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- كارت المقالات -->
+                <div class="glass-card rounded-3xl p-8 relative group overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-red-900/10 rounded-full blur-3xl -mr-10 -mt-10 transition-all group-hover:bg-red-900/20"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-800 to-black flex items-center justify-center text-white text-2xl mb-6 shadow-lg border border-gray-200">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900 group-hover:text-red-800 transition-colors">المحتوى المكتوب</h3>
+                    <p class="text-gray-600 mb-8 line-clamp-3">
+                        مستندات المقالات، السيناريوهات (سكريبتات)، خطط المحتوى الشهري، والمنشورات المعتمدة للنشر.
+                    </p>
+                    <a href="https://drive.google.com/drive/folders/DUMMY_LINK_3" target="_blank" class="inline-flex items-center gap-2 text-red-800 font-bold hover:text-black transition-colors">
+                        الذهاب للدرايف <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- كارت الكلمات المفتاحية -->
+                <div class="glass-card rounded-3xl p-8 relative group overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gray-500/10 rounded-full blur-3xl -mr-10 -mt-10 transition-all group-hover:bg-gray-500/20"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gray-500 to-gray-700 flex items-center justify-center text-white text-2xl mb-6 shadow-lg border border-gray-200">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900 group-hover:text-gray-700 transition-colors">الكلمات المفتاحية SEO</h3>
+                    <p class="text-gray-600 mb-8 line-clamp-3">
+                        قواعد بيانات الكلمات المفتاحية، تقارير المنافسين، وتحليلات تحسين محركات البحث للأسواق المستهدفة.
+                    </p>
+                    <a href="https://drive.google.com/drive/folders/DUMMY_LINK_4" target="_blank" class="inline-flex items-center gap-2 text-gray-700 font-bold hover:text-gray-900 transition-colors">
+                        الذهاب للدرايف <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الفعاليات والمناسبات (Events Section) -->
+    <section id="events" class="py-20 relative z-10 bg-slate-50 border-t border-b border-gray-200">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-up">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4 text-gray-900">أجندة <span class="text-primary">الفعاليات</span> والمناسبات</h2>
+                    <p class="text-gray-600 text-lg max-w-2xl">ابقَ على اطلاع دائم بمواعيد الدبلومات، المؤتمرات، والأعياد الوطنية للدول التي نستهدفها لربط محتوانا بها.</p>
+                </div>
+                <div class="mt-6 md:mt-0">
+                    <div class="flex gap-2 p-1 bg-white rounded-full shadow-sm border border-gray-200">
+                        <button class="px-6 py-2 rounded-full bg-primary text-white text-sm font-bold shadow-md">الكل</button>
+                        <button class="px-6 py-2 rounded-full text-gray-600 hover:text-primary hover:bg-gray-50 transition-all text-sm font-bold">الدبلومات</button>
+                        <button class="px-6 py-2 rounded-full text-gray-600 hover:text-primary hover:bg-gray-50 transition-all text-sm font-bold">الدول</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- فعالية 1: أكاديمية / دبلومة -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-graduation-cap"></i> أكاديمية
+                            </span>
+                            <span class="text-gray-500 text-sm font-semibold flex items-center gap-2">
+                                <i class="fa-regular fa-clock"></i> 15 أكتوبر 2024
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">انطلاق دبلومة التسويق الرقمي</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            بداية الدفعة الخامسة من دبلومة التسويق الرقمي الشاملة. يرجى تجهيز الحملات الإعلانية والمواد المرئية الخاصة بالترويج.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-200 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-red-600 to-primary flex items-center justify-center text-xs font-bold text-white">
+                            MK
+                        </div>
+                        <span class="text-sm text-gray-600">مسؤول التنظيم: قسم التسويق</span>
+                    </div>
+                </div>
+
+                <!-- فعالية 2: مناسبة دولة مستهدفة -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-flag"></i> مناسبة وطنية
+                            </span>
+                            <span class="text-gray-500 text-sm font-semibold flex items-center gap-2">
+                                <i class="fa-regular fa-clock"></i> 23 سبتمبر 2024
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">اليوم الوطني السعودي 94</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            مناسبة هامة جداً للجمهور المستهدف في السعودية. يجب تجهيز فيديوهات وتصميمات تهنئة، وعروض خاصة على الدبلومات بهذه المناسبة.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-200 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700 flex items-center justify-center text-xs text-white">
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </div>
+                        <span class="text-sm text-gray-600">السوق المستهدف: السعودية</span>
+                    </div>
+                </div>
+
+                <!-- فعالية 3: فعالية داخلية / مؤتمر -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-amber-100 text-amber-700 border border-amber-200 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-star"></i> فعالية كبرى
+                            </span>
+                            <span class="text-gray-500 text-sm font-semibold flex items-center gap-2">
+                                <i class="fa-regular fa-clock"></i> 10 نوفمبر 2024
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">مؤتمر صناع المحتوى الإبداعي</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            مؤتمر تنظمه الأكاديمية بحضور نخبة من الخبراء. نحتاج لتغطية إعلامية كاملة (فيديو، فوتوغرافيا، مقالات لايف) أثناء الحدث.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-200 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 flex items-center justify-center text-xs text-white font-bold">
+                            PR
+                        </div>
+                        <span class="text-sm text-gray-600">مسؤول التنظيم: العلاقات العامة</span>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <button class="px-8 py-3 rounded-full bg-white border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 hover:text-primary transition-all shadow-sm">
+                    عرض كافة المناسبات والأحداث
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر (Footer) -->
+    <footer class="py-8 relative z-10 border-t border-gray-200 mt-10 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-4 mb-4 text-gray-500">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <p class="text-gray-500 text-sm flex flex-col items-center justify-center gap-2">
+                <img src="linked_in_prof.jpg" alt="Logo" class="h-8 w-auto opacity-70 hover:opacity-100 transition-all rounded">
+                <span>&copy; 2024 أكاديمية النخبة الدولية للتدريب والتنمية. قسم الإنتاج الإعلامي والتسويق.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- سكربت تفعيل الحركات -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // تفعيل مكتبة AOS للحركات عند التمرير
+        AOS.init({
+            once: true, // الحركة تحدث مرة واحدة فقط
+            offset: 50, // مسافة التمرير قبل بدء الحركة
+        });
+
+        // تأثير خلفية للـ Navbar عند التمرير
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/95', 'shadow-md');
+                navbar.classList.remove('py-4', 'bg-transparent');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('bg-white/95', 'shadow-md');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4', 'bg-transparent');
+            }
+        });
+    </script>
+</body>
+</html>
